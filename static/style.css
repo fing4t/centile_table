@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #d7dbe0; color: #111827; }
+h1 { font-size: 20px; margin: 0 0 16px; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 16px; }
+
+.grid { display: grid; grid-template-columns: 280px 1fr; gap: 12px; }
+@media (max-width: 900px) { 
+    .grid { grid-template-columns: 1fr; } 
+}
+
+.card { background: #fff; padding: 16px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  
+.card h2 { font-size: 15px; margin: 0 0 12px; color: #374151; }
+
+label { display: block; font-size: 13px; color: #374151; margin: 10px 0 4px; }
+
+input, select, button { font: inherit; }
+
+input, select {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #a16cc4;
+  border-color: #a16cc4;
+}
+
+#metric, .chart-head select {
+  width: auto;
+  min-width: 80px;
+  padding: 3px 8px;
+  font-size: 13px;
+  height: 30px;
+  line-height: 1.2;
+}
+
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; }
+
+button.primary,
+button.secondary {
+  border-radius: 0;
+  font: inherit;
+}
+
+button.primary {
+  width: 100%;
+  margin-top: 14px;
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 0;
+  background: #a16cc4;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary:hover { background: #8847b3; }
+
+button.secondary {
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+  .age { font-size: 13px; color: #6b7280; margin-top: 8px; }
+.stats { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px;
+           white-space: pre-wrap; line-height: 1.55; }
+
+           .verdict { margin-top: 10px; font-weight: 700; }
+.verdict.ok { color: #15803d; }
+.verdict.bad { color: #b91c1c; }
+
+.chart-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.chart-head select { width: auto; }
+#chartBox { position: relative; height: 560px; }
+
+.err { color: #b91c1c; margin-top: 10px; font-weight: 600; }
