@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Рост и ИМТ ребёнка</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Данные ребёнка</h2>
+            <label>Пол ребёнка</label>
+            <select id="gender">
+              <option>Мужской</option>
+              <option>Женский</option>
+            </select>
+
+            <label for="dob">Дата рождения</label>
+            <input id="dob" type="text" placeholder="ДД.ММ.ГГГГ">
+
+            <label for="meas">Дата измерения</label>
+            <div class="row">
+              <input id="meas" type="text" placeholder="ДД.ММ.ГГГГ">
+              <button class="secondary" id="btnToday" type="button">Сегодня</button>
+            </div>
+
+            <label>Рост, см</label>
+            <input id="height" type="text" inputmode="decimal" placeholder="например 110">
+
+            <label>Вес, кг</label>
+            <input id="weight" type="text" inputmode="decimal" placeholder="например 18.5">
+
+            <div class="age" id="ageLine">Возраст: —</div>
+            <button class="primary" id="btnCalc" type="button">Рассчитать</button>
+            <div class="err" id="errLine"></div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h2>Результат</h2>
+            <div class="stats" id="stats">Введите дату рождения, рост и вес,
+    затем нажмите «Рассчитать».</div>
+            <div class="verdict" id="verdict"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-head">
+            <strong>График:</strong>
+            <select id="metric">
+              <option value="height">Рост</option>
+              <option value="bmi">ИМТ</option>
+            </select>
+          </div>
+          <div id="chartBox"><canvas id="chart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  </body>
+</html>
